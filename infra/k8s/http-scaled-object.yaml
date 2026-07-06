@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: merry-goldberg-10dd751f9f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-5745e8-coll-ec13a56d45494758b14f1c5ea071ebd0/ # e.g. /infallible-naveen-... merry-goldberg-10dd751f9f/
+  scaleTargetRef:
+    name: merry-goldberg-10dd751f9f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: merry-goldberg-10dd751f9f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
